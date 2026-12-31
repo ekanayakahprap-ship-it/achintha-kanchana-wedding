@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>අචින්ත සහ කාන්චනා</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff8ec;color:#6b4f1d;text-align:center}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px;box-sizing:border-box}
+h1{font-size:42px;margin:10px 0;color:#a67c00}
+h2{font-size:30px;color:#a67c00}
+.card{background:#fff;border:2px solid #d4af37;border-radius:24px;padding:28px;max-width:520px;width:100%;box-shadow:0 8px 30px #0002}
+button,.btn{background:#b8860b;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:18px;text-decoration:none;display:inline-block;margin:8px}
+#main{display:none}
+input,select{width:90%;padding:13px;margin:8px;border:1px solid #d4af37;border-radius:12px;font-size:17px}
+.count{display:flex;gap:10px;justify-content:center}
+.count div{background:#fff;border:2px solid #d4af37;border-radius:16px;padding:14px;min-width:62px}
+.count b{font-size:28px;display:block}
+.big{font-size:76px}
+</style>
+</head>
+<body>
+<section id="cover">
+<div class="big">💌</div>
+<p>අපේ මංගල ඇරයුම</p>
+<h1>අචින්ත ප්‍රමෝද්</h1>
+<p>සහ</p>
+<h1>කාන්චනා ගයත්‍රී</h1>
+<p>2027.03.13</p>
+<button onclick="openInvite()">ලිපි කවරය අරින්න</button>
+</section>
+
+<div id="main">
+<section>
+<div class="card">
+<h2>අපේ මංගල ඇරයුම</h2>
+<p>සරත් ශාන්ත මහතාගේ සහ වසන්තා ලීලා කාන්ති මහත්මියගේ ආදරණීය පුත්</p>
+<h1>අචින්ත ප්‍රමෝද්</h1>
+<p>සහ</p>
+<p>සමන්ත බණ්ඩාර මහතාගේ සහ රමයා සුමිතා කුමාරි මහත්මියගේ ආදරණීය දියණිය</p>
+<h1>කාන්චනා ගයත්‍රී</h1>
+<p>යන අප දෙදෙනාගේ මංගල උත්සවය සඳහා</p>
+<h2>ඔබට ගෞරවයෙන් ආරාධනා කරමු</h2>
+<div class="big">🤵👰</div>
+</div>
+</section>
+
+<section>
+<h2>අපේ මංගල දිනය</h2>
+<p><b>2027 මාර්තු 13 වන සෙනසුරාදා</b></p>
+<div class="count">
+<div><b id="d">0</b>දින</div>
+<div><b id="h">0</b>පැය</div>
+<div><b id="m">0</b>මිනිත්තු</div>
+<div><b id="s">0</b>තත්පර</div>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>අප හමුවන තැන</h2>
+<div class="big">🏨</div>
+<h2>සෙනුරි හොටෙල්</h2>
+<p>දිවුලපිටිය</p>
+<p>අමුත්තන් පිළිගැනීම: පෙ.ව. 9.17 සිට</p>
+<p>උත්සවය අවසන් වීම: ප.ව. 4.00</p>
+<a class="btn" href="https://www.google.com/maps/search/Senuri+Hotel+Divulapitiya">සිතියම බලන්න</a>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>පැමිණීම දන්වන්න</h2>
+<input id="name" placeholder="ඔබේ නම">
+<select id="come">
+<option>මම එනවා</option>
+<option>මට එන්න බෑ</option>
+</select>
+<input id="guests" type="number" placeholder="කී දෙනෙක් එනවද?">
+<button onclick="sendRSVP()">WhatsApp එකෙන් දන්වන්න</button>
+<p>දුරකථනය: 0712570947</p>
+</div>
+<p>Achintha Pramod &amp; Kanchana Gayathri</p>
+</section>
+</div>
+
+<script>
+function openInvite(){
+document.getElementById('cover').style.display='none';
+document.getElementById('main').style.display='block';
+window.scrollTo(0,0);
+}
+var target=new Date('2027-03-13T09:17:00');
+setInterval(function(){
+var diff=target-new Date();
+if(diff<0)diff=0;
+document.getElementById('d').innerText=Math.floor(diff/86400000);
+document.getElementById('h').innerText=Math.floor(diff/3600000)%24;
+document.getElementById('m').innerText=Math.floor(diff/60000)%60;
+document.getElementById('s').innerText=Math.floor(diff/1000)%60;
+},1000);
+function sendRSVP(){
+var text='මංගල උත්සවය සඳහා පැමිණීම දන්වමි%0Aනම: '+encodeURIComponent(document.getElementById('name').value)+'%0A'+encodeURIComponent(document.getElementById('come').value)+'%0Aඑන ගණන: '+encodeURIComponent(document.getElementById('guests').value);
+window.open('https://wa.me/94712570947?text='+text);
+}
+</script>
+</body>
+</html>
