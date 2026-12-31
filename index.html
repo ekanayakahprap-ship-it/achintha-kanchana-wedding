@@ -2,107 +2,128 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>අචින්ත සහ කාන්චනා</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>අචින්ත & කාන්චනා | විවාහ ආරාධනය</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+Sinhala:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:sans-serif;background:#fff8ec;color:#6b4f1d;text-align:center}
-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px;box-sizing:border-box}
-h1{font-size:42px;margin:10px 0;color:#a67c00}
-h2{font-size:30px;color:#a67c00}
-.card{background:#fff;border:2px solid #d4af37;border-radius:24px;padding:28px;max-width:520px;width:100%;box-shadow:0 8px 30px #0002}
-button,.btn{background:#b8860b;color:#fff;border:0;padding:14px 28px;border-radius:30px;font-size:18px;text-decoration:none;display:inline-block;margin:8px}
-#main{display:none}
-input,select{width:90%;padding:13px;margin:8px;border:1px solid #d4af37;border-radius:12px;font-size:17px}
-.count{display:flex;gap:10px;justify-content:center}
-.count div{background:#fff;border:2px solid #d4af37;border-radius:16px;padding:14px;min-width:62px}
-.count b{font-size:28px;display:block}
-.big{font-size:76px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Serif Sinhala',serif;background:#f3ead9;color:#4a3b28;overflow-x:hidden}
+#cover{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 35%,#fffaf0,#f1e3c8 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:1s}
+#cover.open{opacity:0;pointer-events:none;transform:scale(1.08)}
+.env{font-size:64px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#cover h1{font-family:'Great Vibes',cursive;font-size:52px;color:#9a7b2d;font-weight:400;margin:10px 0}
+#cover p{letter-spacing:2px;font-size:14px}
+.btn{margin-top:26px;background:linear-gradient(135deg,#b8912f,#d9b45b);color:#fff;border:none;padding:14px 34px;border-radius:40px;font-family:inherit;font-size:16px;box-shadow:0 8px 20px #b8912f55;cursor:pointer}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 26px 100px;position:relative;background:radial-gradient(circle at 50% 20%,#fffdf6,#f6ecd7 75%)}
+.frame{position:absolute;inset:16px;border:1px solid #c9a84c;outline:1px solid #e5d29a;outline-offset:6px;pointer-events:none}
+.corner{position:absolute;font-size:44px;color:#c9a84c;opacity:.85}
+.tl{top:22px;left:26px}.tr{top:22px;right:26px;transform:scaleX(-1)}
+.bl{bottom:70px;left:26px;transform:scaleY(-1)}.br{bottom:70px;right:26px;transform:scale(-1)}
+.small{letter-spacing:3px;font-size:13px;color:#9a7b2d}
+.names{font-family:'Great Vibes',cursive;font-size:58px;line-height:1.25;color:#8a6d1f;font-weight:400;margin:16px 0}
+.amp{font-size:34px;color:#c9a84c}
+.divider{color:#c9a84c;letter-spacing:8px;margin:18px 0}
+.date{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:4px}
+h2{font-size:30px;color:#8a6d1f;margin-bottom:18px;font-weight:500}
+p{line-height:2;font-size:16px}
+.parents{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.card{background:#fffaf0cc;border:1px solid #e0c987;border-radius:18px;padding:22px 18px;width:300px;box-shadow:0 10px 30px #9a7b2d22}
+.card b{color:#8a6d1f}
+.count{display:flex;gap:12px;margin-top:24px}
+.count div{background:#fffaf0;border:1px solid #e0c987;border-radius:14px;width:70px;padding:14px 0}
+.count span{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;color:#8a6d1f}
+.count small{font-size:11px;letter-spacing:1px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fffaf0ee;backdrop-filter:blur(8px);display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #e0c987}
+nav a{text-decoration:none;color:#8a6d1f;font-size:12px;text-align:center}
+nav a span{display:block;font-size:20px}
+.petal{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<section id="cover">
-<div class="big">💌</div>
-<p>අපේ මංගල ඇරයුම</p>
-<h1>අචින්ත ප්‍රමෝද්</h1>
-<p>සහ</p>
-<h1>කාන්චනා ගයත්‍රී</h1>
-<p>2027.03.13</p>
-<button onclick="openInvite()">ලිපි කවරය අරින්න</button>
+
+<div id="cover">
+  <div class="env">💌</div>
+  <p>විවාහ ආරාධනයයි</p>
+  <h1>Achintha &amp; Kanchana</h1>
+  <p>2027 . 03 . 13</p>
+  <button class="btn" onclick="document.getElementById('cover').classList.add('open')">ආරාධනය අරින්න 🌸</button>
+</div>
+
+<section id="home">
+  <div class="frame"></div><div class="corner tl">❦</div><div class="corner tr">❦</div><div class="corner bl">❦</div><div class="corner br">❦</div>
+  <div class="reveal">
+    <p class="small">ආදරයෙන් ආරාධනා කරමු</p>
+    <h1 class="names">අචින්ත ප්‍රමෝද්<br><span class="amp">&amp;</span><br>කාන්චනා ගයත්ත්‍රී</h1>
+    <div class="divider">✦ ✦ ✦</div>
+    <p class="date">13 . 03 . 2027</p>
+    <p>සෙනසුරාදා | පෙ.ව. 9.17</p>
+    <p>සෙනුරි හෝටලය, දිවුලපිටිය</p>
+  </div>
 </section>
 
-<div id="main">
-<section>
-<div class="card">
-<h2>අපේ මංගල ඇරයුම</h2>
-<p>සරත් ශාන්ත මහතාගේ සහ වසන්තා ලීලා කාන්ති මහත්මියගේ ආදරණීය පුත්</p>
-<h1>අචින්ත ප්‍රමෝද්</h1>
-<p>සහ</p>
-<p>සමන්ත බණ්ඩාර මහතාගේ සහ රමයා සුමිතා කුමාරි මහත්මියගේ ආදරණීය දියණිය</p>
-<h1>කාන්චනා ගයත්‍රී</h1>
-<p>යන අප දෙදෙනාගේ මංගල උත්සවය සඳහා</p>
-<h2>ඔබට ගෞරවයෙන් ආරාධනා කරමු</h2>
-<div class="big">🤵👰</div>
-</div>
+<section id="parents">
+  <div class="frame"></div><div class="corner tl">❦</div><div class="corner tr">❦</div><div class="corner bl">❦</div><div class="corner br">❦</div>
+  <div class="reveal">
+    <h2>දෙමාපිය ආශිර්වාදයෙන්</h2>
+    <div class="parents">
+      <div class="card"><p>මනාලයාගේ දෙමාපියන්</p><p><b>සරත් ශාන්ත මහතා</b><br>සහ<br><b>වසන්තා ලීලා කාන්ති මහත්මිය</b></p></div>
+      <div class="card"><p>මනාලියගේ දෙමාපියන්</p><p><b>සමන්ත බණ්ඩාර මහතා</b><br>සහ<br><b>රමයා සුමිතා කුමාරි මහත්මිය</b></p></div>
+    </div>
+    <p style="margin-top:24px">අපගේ පුතු අචින්ත ප්‍රමෝද් සහ<br>අපගේ දියණිය කාන්චනා ගයත්ත්‍රී<br>විවාහ වන සුබ මොහොතට<br>ඔබ සැමට ආදරයෙන් ආරාධනා කරමු.</p>
+  </div>
 </section>
 
-<section>
-<h2>අපේ මංගල දිනය</h2>
-<p><b>2027 මාර්තු 13 වන සෙනසුරාදා</b></p>
-<div class="count">
-<div><b id="d">0</b>දින</div>
-<div><b id="h">0</b>පැය</div>
-<div><b id="m">0</b>මිනිත්තු</div>
-<div><b id="s">0</b>තත්පර</div>
-</div>
+<section id="date">
+  <div class="frame"></div><div class="corner tl">❦</div><div class="corner tr">❦</div><div class="corner bl">❦</div><div class="corner br">❦</div>
+  <div class="reveal">
+    <h2>සුබ දිනය</h2>
+    <p class="date">2027 මාර්තු 13</p>
+    <p>සෙනසුරාදා</p>
+    <p>පෙ.ව. 9.17 ට</p>
+    <div class="count">
+      <div><span id="d">0</span><small>දින</small></div>
+      <div><span id="h">0</span><small>පැය</small></div>
+      <div><span id="m">0</span><small>මිනිත්තු</small></div>
+      <div><span id="s">0</span><small>තත්පර</small></div>
+    </div>
+  </div>
 </section>
 
-<section>
-<div class="card">
-<h2>අප හමුවන තැන</h2>
-<div class="big">🏨</div>
-<h2>සෙනුරි හොටෙල්</h2>
-<p>දිවුලපිටිය</p>
-<p>අමුත්තන් පිළිගැනීම: පෙ.ව. 9.17 සිට</p>
-<p>උත්සවය අවසන් වීම: ප.ව. 4.00</p>
-<a class="btn" href="https://www.google.com/maps/search/Senuri+Hotel+Divulapitiya">සිතියම බලන්න</a>
-</div>
+<section id="venue">
+  <div class="frame"></div><div class="corner tl">❦</div><div class="corner tr">❦</div><div class="corner bl">❦</div><div class="corner br">❦</div>
+  <div class="reveal">
+    <h2>ස්ථානය</h2>
+    <p style="font-size:22px"><b>සෙනුරි හෝටලය</b></p>
+    <p>දිවුලපිටිය</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" href="https://www.google.com/maps/search/Senuri+Hotel+Divulapitiya" target="_blank">📍 සිතියම බලන්න</a>
+    <div class="divider">✦ ✦ ✦</div>
+    <p>ඔබගේ පැමිණීම<br>අපට මහත් සතුටකි.</p>
+    <h1 class="names" style="font-size:42px">Achintha &amp; Kanchana</h1>
+  </div>
 </section>
 
-<section>
-<div class="card">
-<h2>පැමිණීම දන්වන්න</h2>
-<input id="name" placeholder="ඔබේ නම">
-<select id="come">
-<option>මම එනවා</option>
-<option>මට එන්න බෑ</option>
-</select>
-<input id="guests" type="number" placeholder="කී දෙනෙක් එනවද?">
-<button onclick="sendRSVP()">WhatsApp එකෙන් දන්වන්න</button>
-<p>දුරකථනය: 0712570947</p>
-</div>
-<p>Achintha Pramod &amp; Kanchana Gayathri</p>
-</section>
-</div>
+<nav>
+  <a href="#home"><span>🏠</span>මුල</a>
+  <a href="#parents"><span>👨‍👩‍👧</span>දෙමාපියන්</a>
+  <a href="#date"><span>📅</span>දිනය</a>
+  <a href="#venue"><span>📍</span>ස්ථානය</a>
+</nav>
 
 <script>
-function openInvite(){
-document.getElementById('cover').style.display='none';
-document.getElementById('main').style.display='block';
-window.scrollTo(0,0);
-}
-var target=new Date('2027-03-13T09:17:00');
-setInterval(function(){
-var diff=target-new Date();
-if(diff<0)diff=0;
-document.getElementById('d').innerText=Math.floor(diff/86400000);
-document.getElementById('h').innerText=Math.floor(diff/3600000)%24;
-document.getElementById('m').innerText=Math.floor(diff/60000)%60;
-document.getElementById('s').innerText=Math.floor(diff/1000)%60;
-},1000);
-function sendRSVP(){
-var text='මංගල උත්සවය සඳහා පැමිණීම දන්වමි%0Aනම: '+encodeURIComponent(document.getElementById('name').value)+'%0A'+encodeURIComponent(document.getElementById('come').value)+'%0Aඑන ගණන: '+encodeURIComponent(document.getElementById('guests').value);
-window.open('https://wa.me/94712570947?text='+text);
-}
+const target=new Date('2027-03-13T09:17:00');
+setInterval(()=>{let x=Math.max(0,target-new Date());
+d.textContent=Math.floor(x/864e5);h.textContent=Math.floor(x/36e5)%24;
+m.textContent=Math.floor(x/6e4)%60;s.textContent=Math.floor(x/1e3)%60},1000);
+for(let i=0;i<24;i++){let p=document.createElement('div');p.className='petal';p.textContent='🌸';
+p.style.left=Math.random()*100+'vw';p.style.fontSize=12+Math.random()*14+'px';
+p.style.animationDuration=7+Math.random()*8+'s';p.style.animationDelay=-Math.random()*10+'s';
+p.style.opacity=.5+Math.random()*.5;document.body.appendChild(p)}
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')));
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
